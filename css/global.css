@@ -1,0 +1,934 @@
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+  display: block;
+}
+body {
+  line-height: 1;
+}
+ol,
+ul {
+  list-style: none;
+}
+blockquote,
+q {
+  quotes: none;
+}
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+  content: "";
+  content: none;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-primary: #e36a6a;
+  --color-text: #000;
+  --color-light: #fffbf1;
+  --color-accent--1: #ffe9f8;
+  --color-accent--2: #fff2d0;
+  --color-accent--3: #ffe4c6;
+
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+
+  --container-width: 1240px;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-light);
+  min-height: 100vh;
+  font-family: "Work Sans", sans-serif;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1.4em;
+}
+
+a {
+  text-decoration: none;
+  color: #000;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  line-height: 1.2em;
+  font-size: 46px;
+}
+
+h2 {
+  font-size: 56px;
+}
+
+/* ========= COMPONENTS ========= */
+
+/* HEADER */
+
+.header {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.header:has(.nav-list.open) {
+  background-color: var(--color-accent--1);
+}
+
+.header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.nav-list {
+  display: none;
+}
+
+/* === NEW STYLES FOR NAV MOBILE OPEN */
+
+.nav-list.open {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 10px;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: var(--color-accent--1);
+}
+
+.nav-list a {
+  font-size: 20px;
+}
+
+.nav-list li {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #000;
+  padding: 10px 30px;
+}
+
+.nav-list li + li {
+  border-top: 1px solid transparent;
+}
+
+.nav-list li:hover {
+  border: 1px solid #e36a6a;
+  border-radius: 30px;
+}
+
+.nav-list li:hover + li {
+  border-top: 1px solid #000;
+}
+
+.header-nav button {
+  border: none;
+  background-color: transparent;
+  padding: 5px 0;
+}
+
+/* === END: NEW STYLES FOR NAV MOBILE OPEN */
+
+/* FOOTER */
+footer {
+  display: flex;
+  height: 100px;
+  background-color: #424242;
+  justify-content: center;
+  align-items: center;
+}
+
+footer p {
+  font-size: 14px;
+  color: var(--color-light);
+}
+
+/* Styling the entire section */
+.section {
+  display: flex;
+  flex-direction: column;
+  margin: 30px 10px;
+}
+
+/* div component */
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 40px 20px;
+  border: 1px solid #000;
+  margin-bottom: -1px;
+  gap: 20px;
+}
+
+.container-rounded {
+  border-radius: 0;
+}
+
+/* Styling the button - in this case a element */
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Work Sans", sans-serif;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1.4em;
+  background-color: transparent;
+  border: none;
+  height: 56px;
+}
+
+/* Button container, because the button is made out of two buttons - text + arrow */
+.btns-container {
+  display: flex;
+  flex-direction: column;
+  padding-top: 10px;
+  gap: 10px;
+}
+
+.btn-container {
+  display: flex;
+  width: 100%;
+}
+
+.btn-container .btn-text {
+  width: 65%;
+  border: 1px solid #000000;
+  color: #000000;
+}
+
+.btn-container .btn-text:hover {
+  border: 1px solid #e36a6a;
+  border-radius: 30px;
+}
+
+.btn-container .btn-arrow {
+  border: 1px solid #000000;
+  width: 35%;
+}
+
+.btn-container .btn-arrow {
+  border-left: 1px solid transparent;
+}
+
+.btn-container .btn-arrow:hover {
+  border: 1px solid #e36a6a;
+  border-radius: 30px;
+}
+
+.btn-container .btn-text:hover + .btn-arrow {
+  border-left: 1px solid #000;
+}
+
+/* Styles for the section hearer component */
+
+/* ACCENT DASH FOR THE SECTION TITLE */
+
+.accent-dash {
+  color: #e36a6a;
+  font-weight: 800;
+  font-size: 42px;
+}
+
+/* Styling the social links */
+.social-links {
+  display: flex;
+  gap: 20px;
+}
+.social-link {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.social-link svg {
+  width: 24px;
+  height: auto;
+  fill: currentColor;
+}
+
+.social-link:hover {
+  color: var(--color-primary);
+}
+
+/* STYLES ONLY FOR CONTACT SECTION =====> move to styles.css */
+
+.contact {
+  padding: 30px 0;
+}
+
+.contact > .container p span {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/*
+.contact > .container:first-child {
+  background-color: var(--color-primary);
+}
+  */
+
+/* STYLES ONLY FOR HOME PAGE */
+.intro {
+  display: flex;
+}
+
+.intro-content h1 span {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.intro-image {
+  position: relative;
+  margin-top: 30px;
+}
+
+.container-intro-image {
+  width: 100%;
+  height: 600px;
+  position: relative;
+}
+
+.intro-image img {
+  position: absolute;
+  width: 70%;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ======== NEED A DEV / NEED A WEBSITE PAGES ========= */
+
+.need-dev .container {
+  background-color: var(--color-accent--1);
+  border: none;
+}
+
+/* -- BUTTON CENTERED -- */
+.need-dev .btn-container {
+  width: 80%;
+  min-width: 220px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ABOUT SECTION */
+
+.about {
+  background-color: #f2dbdb;
+  padding: 30px 10px;
+}
+
+/* TECH STACK SECTION */
+
+.tech-stack {
+  display: flex;
+  gap: 20px;
+  padding: 30px 0 150px 0;
+}
+
+.tech-stack h4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tech-stack h4 > span {
+  color: var(--color-primary);
+}
+
+.tech-image {
+  position: relative;
+  margin-top: 30px;
+}
+
+.tech-content > .container:first-child {
+  background-color: var(--color-accent--1);
+}
+
+.tech-content > .container h4 {
+  font-weight: 500;
+}
+
+.container-tech-image {
+  width: 100%;
+  height: 474px;
+  position: relative;
+}
+
+.tech-image img {
+  position: absolute;
+  width: 90%;
+  top: 90%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* PROJECTS SECTION */
+
+.projects {
+  flex-direction: column;
+  gap: 20px;
+  padding: 30px 0;
+}
+
+.btn-container--projects {
+  width: auto;
+  flex-shrink: 0;
+}
+
+.btn-container--projects .btn-text,
+.btn-container--projects .btn-arrow {
+  height: 40px;
+  padding: 0 10px;
+}
+.btn-container .btn-text {
+  white-space: nowrap;
+}
+
+/*
+.btn-container--projects .btn-text {
+  transform: scaleX(-1);
+}
+  */
+
+.projects > span {
+  font-size: 0.65em;
+  color: #424242;
+  padding-top: 5rem;
+}
+
+.projects .section-title {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: 5em;
+}
+
+.projects-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: stretch;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  height: 100%;
+  padding-top: 2em;
+}
+
+.project > h5 {
+  font-weight: 500;
+}
+
+.projects-content .project .btn-container {
+  display: flex;
+  width: min(80%, 400px);
+  margin-top: auto;
+}
+
+.project > img,
+.project > video {
+  width: 100%;
+}
+
+.need-website .project > img,
+.need-website .project > video {
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  max-height: 354px;
+}
+
+/* CONTACT SECTION IN NEED DEV PAGE */
+.contact-dev > .container:first-child {
+  background-color: var(--color-accent--1);
+}
+
+/* ======= NEED WEBSITE STYLES ====== */
+.need-website .contact > .container:first-child,
+.need-website .need-dev .container,
+.need-website .about {
+  background-color: var(--color-accent--2);
+}
+
+/* ====== SIDE QUESTS PAGE ======= */
+.tags-container {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  padding: 0;
+  font-size: 0.9rem;
+  color: var(--color-primary);
+}
+
+.side .projects h5 a:hover {
+  color: var(--color-primary);
+}
+
+/* ========= ACCORDEON ========== */
+
+summary {
+  position: relative;
+  anchor-name: --summary;
+  font-weight: 500;
+  list-style: none;
+
+  &::marker {
+    content: "";
+  }
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    border-block-start: 2px solid var(--color-primary);
+    height: 0;
+    width: 10px;
+
+    inset-block-start: 50%;
+    inset-inline-end: 0;
+
+    position: absolute;
+    position-anchor: --summary;
+    position-area: top end;
+  }
+
+  &::after {
+    transform: rotate(90deg);
+    transform-origin: 50%;
+  }
+}
+
+details[open] summary::after {
+  transform: rotate(0deg);
+}
+
+details {
+  padding: 30px;
+  border: 1px solid var(--color-text);
+  margin-bottom: -1px;
+}
+
+details[open] {
+  background-color: var(--color-accent--2);
+  border-radius: 30px;
+}
+
+details[open] p {
+  padding-top: 10px;
+}
+
+@media (min-width: 1024px) {
+  /* Nav list on the desktop screen */
+
+  .header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    position: static;
+  }
+
+  .header-nav {
+    width: auto;
+  }
+
+  .nav-list,
+  .nav-list.open {
+    display: flex;
+    flex-direction: row;
+    padding: 0;
+    position: static;
+  }
+
+  .hamburger-menu {
+    display: none;
+  }
+
+  .nav-list a {
+    font-size: 16px;
+  }
+
+  .nav-list li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #000;
+    padding: 0 30px;
+  }
+
+  .nav-list li + li {
+    border-left: 1px solid transparent;
+    border-top: 1px solid #000;
+  }
+
+  .nav-list li:hover {
+    border: 1px solid #e36a6a;
+    border-radius: 30px;
+  }
+
+  .nav-list li:hover + li {
+    border-left: 1px solid #000;
+  }
+
+  /* Global components styles on the desktop screen */
+
+  /* Styling the entire section */
+  .section {
+    flex-direction: row;
+    margin: 30px 10px;
+    max-width: var(--container-width);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ONLY FOR CONTACT PAGE */
+  .container {
+    margin-right: -1px;
+  }
+
+  .contact {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .contact > .container {
+    flex: 1 1 calc(50% - 10px);
+    padding: 60px;
+  }
+
+  .contact > .contact-info {
+    flex-basis: 100%;
+  }
+
+  /* ==== HOME PAGE ===== */
+
+  /* --- PAGE WIDTH --- */
+  .intro .container {
+    padding: 60px;
+  }
+
+  .intro-content,
+  .intro-image {
+    width: 50%;
+  }
+
+  .intro-image {
+    margin-top: 0;
+  }
+
+  .container-intro-image {
+    height: 485px;
+  }
+
+  /* --- BUTTONS ON DESKTOP --- */
+  .btns-container {
+    flex-direction: row;
+  }
+
+  /* ======== NEED A DEV / NEED A WEBSITE PAGES DESKTOP ========= */
+
+  .need-dev .container {
+    padding: 60px;
+  }
+
+  /* -- BUTTON CENTERED -- */
+  .need-dev .btn-container {
+    width: 30%;
+    padding-top: 30px;
+  }
+
+  /* ABOUT SECTION */
+
+  .about .container {
+    padding: 60px;
+  }
+
+  .about .section .about-content {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .about-content .container {
+    width: 50%;
+  }
+
+  .about-image .container {
+    height: 439px;
+  }
+  .about-image .container img {
+    width: 450px;
+    align-self: center;
+    justify-self: center;
+  }
+
+  /* TECH STACK SECTION */
+
+  .tech-stack {
+    flex-direction: column;
+  }
+
+  .tech-stack-content {
+    display: flex;
+    flex-direction: row-reverse;
+  }
+
+  .tech-content,
+  .tech-image {
+    width: 50%;
+  }
+
+  .tech-image {
+    margin-top: 0;
+  }
+
+  .container .container-tech-image {
+    height: auto;
+    padding: 30px;
+  }
+
+  .btn-container--projects {
+    width: 30%;
+  }
+
+  /*
+  .need-website .container-tech-image {
+    height: 472px;
+  }
+    */
+
+  /* PROJECTS SECTION DESKTOP */
+
+  .projects {
+    flex-direction: column;
+  }
+
+  .projects-content {
+    flex-direction: row;
+  }
+
+  .project {
+    flex: 1 1 0;
+  }
+
+  /* ======= NEED WEBSITE STYLES ====== */
+
+  /*
+  .need-website .tech-image .container {
+    height: 650px;
+  }
+  */
+
+  details > summary,
+  details summary::-webkit-details-marker {
+    cursor: pointer;
+  }
+
+  /* ====== SIDE QUESTS ======= */
+
+  .side-quests {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .side-quests .container {
+    width: 50%;
+    padding: 60px;
+  }
+}
+
+.projects-page .projects {
+  padding-top: 0;
+}
+
+.contact-page .contact {
+  padding-top: 0;
+}
+
+.border {
+  border: 1px solid #f4dede;
+}
+
+/* SECTION CAPABILITIES */
+
+.capabilities {
+  display: flex;
+  flex-direction: column;
+  padding-top: 2.5em;
+}
+
+.capabilities-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.capabilities-container,
+.about-image {
+  width: 50%;
+}
+
+.capabilities .container span,
+.intro-content span,
+.about-content span {
+  font-size: 0.65em;
+  color: #424242;
+}
+
+.capabilities .container span:first-child,
+.about-content span {
+  color: #e36a6a;
+}
+
+.capabilities .container h4 {
+  font-weight: 600;
+  font-size: 1.3em;
+  font-family: "Cormorant Garamond", serif;
+}
+
+.section-number {
+  font-family: "Work Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  vertical-align: top;
+  margin-left: 6px;
+  color: #e36a6a;
+}
