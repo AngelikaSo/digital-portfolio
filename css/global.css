@@ -434,6 +434,12 @@ footer p {
   width: 100%;
 }
 
+.about-image .container img {
+  width: 350px;
+  align-self: center;
+  justify-self: center;
+}
+
 .capabilities .container span,
 .intro-content span,
 .about-content span {
