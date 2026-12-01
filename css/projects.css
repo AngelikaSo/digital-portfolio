@@ -251,7 +251,8 @@
 
 .project-page .project-navigation {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  justify-content: space-between;
 }
 
 .project-page .next-project {
